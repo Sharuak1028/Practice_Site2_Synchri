@@ -1,0 +1,321 @@
+/* --- Variables for Colors and Layout --- */
+:root {
+  --color-primary: #0077BE; /* Blue */
+  --color-secondary: #00BCD4; /* Cyan/Teal */
+  --color-text-dark: #1f2937; /* Gray 900 */
+  --color-text-medium: #4b5563; /* Gray 600 */
+  --color-light-bg: #f9fafb; /* Gray 50 */
+}
+
+/* --- Base Section Styling --- */
+.client-journey-section {
+  position: relative;
+  padding: 6rem 1.5rem; /* py-24 px-6 */
+  overflow: hidden;
+  /* Replicate bg-gradient-to-b from-white via-gray-50 to-white */
+  background: linear-gradient(to bottom, white 0%, var(--color-light-bg) 50%, white 100%);
+}
+
+.client-journey-container {
+  max-width: 80rem; /* max-w-7xl (1280px) */
+  margin-left: auto;
+  margin-right: auto;
+  position: relative;
+  z-index: 10;
+}
+
+/* --- Decorative Elements (SVGs and Dots) --- */
+.deco-element {
+  position: absolute;
+  opacity: 0.3;
+}
+
+.deco-top-left {
+  top: 0;
+  left: 0;
+  color: #0d9488; /* teal-500 */
+}
+
+.deco-top-right {
+  top: 0;
+  right: 0;
+  color: #0891b2; /* cyan-600 */
+}
+
+.deco-bottom-left {
+  bottom: 0;
+  left: 0;
+  color: #047871; /* teal-600 */
+}
+
+.deco-bottom-right {
+  bottom: 0;
+  right: 0;
+  color: #06b6d4; /* cyan-500 */
+}
+
+/* Animation for the dots */
+@keyframes pulse {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 0.6; }
+}
+
+.deco-dot-1, .deco-dot-2, .deco-dot-3 {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.2;
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.deco-dot-1 {
+  top: 25%;
+  left: 25%;
+  width: 0.75rem; /* w-3 */
+  height: 0.75rem; /* h-3 */
+  background-color: #06b6d4; /* cyan-500 */
+}
+
+.deco-dot-2 {
+  top: 33.333%; /* top-1/3 */
+  right: 33.333%; /* right-1/3 */
+  width: 0.5rem; /* w-2 */
+  height: 0.5rem; /* h-2 */
+  background-color: #0d9488; /* teal-500 */
+  animation-delay: 0.5s;
+}
+
+.deco-dot-3 {
+  bottom: 25%;
+  right: 25%;
+  width: 0.75rem; /* w-3 */
+  height: 0.75rem; /* h-3 */
+  background-color: #0891b2; /* cyan-600 */
+  animation-delay: 1s;
+}
+
+
+/* --- Header Styling --- */
+.journey-header {
+  text-align: center;
+  margin-bottom: 4rem; /* mb-16 */
+}
+
+.how-it-works-tag {
+  display: inline-block;
+  padding: 0.5rem 1rem; /* px-4 py-2 */
+  background-color: rgba(0, 188, 212, 0.1); /* bg-[#00BCD4]/10 */
+  border-radius: 9999px; /* rounded-full */
+  margin-bottom: 1rem; /* mb-4 */
+}
+
+.how-it-works-text {
+  font-size: 0.875rem; /* text-sm */
+  font-weight: 600; /* font-semibold */
+  color: var(--color-primary); /* text-[#0077BE] */
+}
+
+.journey-title {
+  font-size: 2.25rem; /* text-4xl */
+  line-height: 2.5rem;
+  font-weight: 700; /* font-bold */
+  color: var(--color-text-dark); /* text-gray-900 */
+  margin-bottom: 1rem; /* mb-4 */
+}
+
+@media (min-width: 768px) {
+  .journey-title {
+    font-size: 3rem; /* md:text-5xl */
+    line-height: 1;
+  }
+}
+
+.journey-title-automated {
+  /* Replicate bg-gradient-to-r from-[#00BCD4] to-[#0077BE] bg-clip-text text-transparent */
+  background: linear-gradient(to right, var(--color-secondary), var(--color-primary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.journey-subtitle {
+  font-size: 1.125rem; /* text-lg */
+  color: var(--color-text-medium); /* text-gray-600 */
+  max-width: 42rem; /* max-w-2xl */
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* --- Steps Grid Styling --- */
+.steps-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem; /* gap-8 */
+  margin-bottom: 4rem; /* mb-16 */
+}
+
+@media (min-width: 768px) {
+  .steps-grid {
+    grid-template-columns: repeat(2, 1fr); /* md:grid-cols-2 */
+  }
+}
+
+@media (min-width: 1024px) {
+  .steps-grid {
+    grid-template-columns: repeat(4, 1fr); /* lg:grid-cols-4 */
+  }
+}
+
+.step-item-wrapper {
+  position: relative;
+}
+
+/* --- Step Card Styling --- */
+.step-card {
+  position: relative;
+  background-color: white;
+  border-radius: 1rem; /* rounded-2xl */
+  padding: 2rem; /* p-8 */
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); /* shadow-lg */
+  border: 1px solid #f3f4f6; /* border border-gray-100 */
+  height: 100%;
+  transition: all 500ms ease;
+  overflow: hidden; /* For the hover overlay */
+}
+
+.step-card:hover {
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); /* hover:shadow-2xl */
+  transform: translateY(-0.5rem); /* hover:-translate-y-2 */
+}
+
+/* Gradient Overlay on Hover */
+.step-item-wrapper:hover .step-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.05;
+  border-radius: 1rem;
+  transition: opacity 500ms ease;
+  /* Using a general blue gradient for the hover effect */
+  background: linear-gradient(to bottom right, var(--color-secondary), var(--color-primary));
+}
+
+/* --- Step Number --- */
+.step-number {
+  position: absolute;
+  top: -1rem; /* -top-4 */
+  right: -1rem; /* -right-4 */
+  width: 3rem; /* w-12 */
+  height: 3rem; /* h-12 */
+  background: linear-gradient(to bottom right, var(--color-secondary), var(--color-primary)); /* bg-gradient-to-br from-[#00BCD4] to-[#0077BE] */
+  border-radius: 50%; /* rounded-full */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700; /* font-bold */
+  font-size: 1.125rem; /* text-lg */
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06); /* shadow-lg */
+}
+
+/* --- Step Icon --- */
+.step-icon-box {
+  width: 4rem; /* w-16 */
+  height: 4rem; /* h-16 */
+  border-radius: 0.75rem; /* rounded-xl */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem; /* mb-6 */
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06); /* shadow-lg */
+  transition: transform 500ms ease;
+}
+
+.step-item-wrapper:hover .step-icon-box {
+  transform: scale(1.1); /* group-hover:scale-110 */
+}
+
+.step-icon {
+  width: 2rem; /* w-8 */
+  height: 2rem; /* h-8 */
+  color: white;
+}
+
+/* Specific Gradient Classes for Icons */
+.step-icon-gradient-1 {
+  background: linear-gradient(to bottom right, #00BCD4, #0077BE);
+}
+.step-icon-gradient-2 {
+  background: linear-gradient(to bottom right, #0077BE, #1e3a5f);
+}
+.step-icon-gradient-3 {
+  background: linear-gradient(to bottom right, #1e3a5f, #0077BE);
+}
+.step-icon-gradient-4 {
+  background: linear-gradient(to bottom right, #0077BE, #00BCD4);
+}
+
+/* --- Step Content --- */
+.step-title {
+  font-size: 1.25rem; /* text-xl */
+  font-weight: 700; /* font-bold */
+  color: var(--color-text-dark); /* text-gray-900 */
+  margin-bottom: 0.75rem; /* mb-3 */
+}
+
+.step-description {
+  color: var(--color-text-medium); /* text-gray-600 */
+  line-height: 1.625; /* leading-relaxed */
+}
+
+/* --- Connection Arrow --- */
+.step-arrow-connector {
+  display: none; /* hidden */
+}
+
+@media (min-width: 1024px) {
+  .step-arrow-connector {
+    display: block; /* lg:block */
+    position: absolute;
+    top: 50%;
+    right: -1rem; /* -right-4 */
+    z-index: 10;
+    transform: translateY(-50%);
+  }
+}
+
+.step-arrow-icon {
+  width: 2rem; /* w-8 */
+  height: 2rem; /* h-8 */
+  color: var(--color-secondary); /* text-[#00BCD4] */
+}
+
+
+/* --- CTA Styling --- */
+.journey-cta-container {
+  text-align: center;
+}
+
+.journey-cta-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem; /* gap-2 */
+  padding: 1rem 2rem; /* px-8 py-4 */
+  background: linear-gradient(to right, var(--color-secondary), var(--color-primary)); /* bg-gradient-to-r from-[#00BCD4] to-[#0077BE] */
+  color: white;
+  font-weight: 600; /* font-semibold */
+  border-radius: 9999px; /* rounded-full */
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); /* shadow-lg */
+  transition: all 300ms ease;
+  border: none;
+  cursor: pointer;
+}
+
+.journey-cta-button:hover {
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); /* hover:shadow-xl */
+  transform: scale(1.05); /* hover:scale-105 */
+}
+
+.journey-cta-icon {
+  width: 1.25rem; /* w-5 */
+  height: 1.25rem; /* h-5 */
+}

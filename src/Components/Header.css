@@ -1,0 +1,44 @@
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background-color: #0d1a3c;
+  color: white;
+}
+
+.logo-container .logo {
+  font-weight: bold;
+  font-size: 1.5rem;
+}
+
+.nav-links ul {
+  display: flex;
+  list-style: none;
+  gap: 2rem;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-size: 1rem;
+}
+
+.header-buttons button {
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  margin-left: 1rem;
+}
+
+.individual-btn {
+  background-color: #4CAF50; /* Green */
+  color: white;
+}
+
+.partnership-btn {
+  background-color: #8BC34A; /* Lighter green */
+  color: white;
+}
